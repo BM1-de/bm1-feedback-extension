@@ -1,0 +1,23 @@
+# A tag v<version> (pushed by the BM1 Feedback deploy) becomes a release with the extension as ZIP.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          zip -qr bm1-feedback-extension.zip . -x '.git/*' '.github/*' 'README.md' 'LICENSE'
+          cp bm1-feedback-extension.zip "bm1-feedback-extension-${GITHUB_REF_NAME#v}.zip"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" bm1-feedback-extension.zip "bm1-feedback-extension-${GITHUB_REF_NAME#v}.zip" \
+            --title "BM1 Feedback ${GITHUB_REF_NAME}" \
+            --notes "ZIP laden, entpacken und unter chrome://extensions als entpackte Erweiterung laden. / Download, unzip and load unpacked at chrome://extensions."
