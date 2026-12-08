@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "BM1 Feedback",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Vos retours sur un site avec BM1 Feedback : marquez un élément, rédigez une remarque, la capture d’écran est jointe.",
+    "description": "Store and extension page description (max. 132 characters)"
+  },
+  "actionTitle": {
+    "message": "Donner votre avis (BM1 Feedback)",
+    "description": "Tooltip of the toolbar button"
+  },
+  "commandDescription": {
+    "message": "Donner votre avis sur cette page",
+    "description": "Keyboard shortcut description (Alt+Shift+F)"
+  }
+}

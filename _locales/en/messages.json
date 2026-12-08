@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "BM1 Feedback",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Website feedback with BM1 Feedback: mark an element, write a note, the screenshot is added automatically.",
+    "description": "Store and extension page description (max. 132 characters)"
+  },
+  "actionTitle": {
+    "message": "Give feedback (BM1 Feedback)",
+    "description": "Tooltip of the toolbar button"
+  },
+  "commandDescription": {
+    "message": "Give feedback on this page",
+    "description": "Keyboard shortcut description (Alt+Shift+F)"
+  }
+}
