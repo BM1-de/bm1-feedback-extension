@@ -934,14 +934,15 @@
       const project = state.projects.find(p => p.key === projectSel?.value) ?? state.project;
       for (const b of [sendBtn, cancelBtn, otherBtn]) b.disabled = true;
       status.textContent = tr('shooting');
-      const screenshot = await capture(state.draft);
+      const shot = await capture(state.draft);
+      const screenshot = shot?.data;
       status.textContent = tr('sending');
       const payload = {
         text, priority: prio.value, url: pageUrl(), source: MODE,
         selector: el && el.isConnected ? selectorFor(el) : '',
         html: el ? el.outerHTML.slice(0, 300) : '',
         pinX: el ? px : null, pinY: el ? py : null,
-        meta: browserData(),
+        meta: { ...browserData(), ...(shot?.pin ? { shotPin: shot.pin } : {}) },
       };
       if (screenshot) payload.screenshot = screenshot;
       const r = anon
@@ -960,7 +961,8 @@
     scheduleLayout();
   }
 
-  /** Screenshot of the visible area with the chosen spot drawn in; null if not possible. */
+  /** Screenshot of the visible area with the chosen spot drawn in, and where that spot is in the image
+   * (board and side panel zoom in on it); null if not possible. */
   async function capture(draft) {
     let shot = null, rect = null;
     try {
@@ -973,6 +975,7 @@
     finally { ui?.classList.remove('capturing'); }
     if (!shot?.image) return null;
     try {
+      let pin = null;
       const iw = shot.image.naturalWidth || shot.image.width, ih = shot.image.naturalHeight || shot.image.height;
       if (!iw || !ih) return null;
       const f = Math.min(1, 1920 / iw);
@@ -989,6 +992,7 @@
         g.strokeStyle = ACCENT;
         g.strokeRect(rect.left * s, rect.top * s, rect.width * s, rect.height * s);
         const x = (rect.left + draft.px * rect.width) * s, y = (rect.top + draft.py * rect.height) * s, rad = 10 * s;
+        if (x >= 0 && y >= 0 && x <= c.width && y <= c.height) pin = { x: Math.round(x), y: Math.round(y), w: c.width, h: c.height };
         g.beginPath();
         g.arc(x, y, rad, 0, Math.PI * 2);
         g.fillStyle = ACCENT;
@@ -997,7 +1001,7 @@
         g.strokeStyle = '#ffffff';
         g.stroke();
       }
-      return c.toDataURL('image/jpeg', 0.7);
+      return { data: c.toDataURL('image/jpeg', 0.7), pin };
     } catch {
       return null; // e.g. a tainted canvas
     }
