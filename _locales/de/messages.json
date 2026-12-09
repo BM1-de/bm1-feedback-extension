@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "BM1 Feedback",
+    "message": "Fedbk",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Website-Feedback mit BM1 Feedback: Element markieren, Hinweis schreiben, der Screenshot kommt automatisch dazu.",
+    "message": "Website-Feedback mit Fedbk: Element markieren, Hinweis schreiben, der Screenshot kommt automatisch dazu.",
     "description": "Store and extension page description (max. 132 characters)"
   },
   "actionTitle": {
-    "message": "Feedback geben (BM1 Feedback)",
+    "message": "Feedback geben (Fedbk)",
     "description": "Tooltip of the toolbar button"
   },
   "commandDescription": {

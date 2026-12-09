@@ -1,4 +1,4 @@
-// BM1 Feedback collector (formerly BM1 Issue; internal names like bm1-issue-ui stay for compatibility):
+// Fedbk collector (formerly BM1 Issue; internal names like bm1-issue-ui stay for compatibility):
 // website feedback in the style of BugHerd. One classic script, two modes:
 //  - widget:    /embed.js sets window.__bm1Issue = { base, key, mode: 'widget' } and loads this file on a
 //               customer website. Token in localStorage, screenshot with modern-screenshot (loaded lazily).
@@ -65,22 +65,22 @@
   const I18N = {
     de: {
       locale: 'de-DE', tags: TAGS_DE, element: 'Element', quote: (s) => `„${s}“`,
-      extNoAnswer: 'Die Erweiterung antwortet nicht. Bitte laden Sie die Seite neu.',
+      extNoAnswer: 'Die Erweiterung antwortet nicht. Bitte lade die Seite neu.',
       unreachable: 'Der Feedback-Server ist nicht erreichbar.',
-      feedback: 'Feedback', list: (n) => `Hinweise (${n})`, closeOnPage: 'BM1 Feedback auf dieser Seite schließen', close: 'Schließen',
+      feedback: 'Feedback', list: (n) => `Hinweise (${n})`, closeOnPage: 'Fedbk auf dieser Seite schließen', close: 'Schließen',
       newWindow: ' (neues Fenster)', cancelled: 'Auswahl abgebrochen.',
-      popupOpened: 'Anmeldefenster geöffnet. Bitte erlauben Sie dort das Feedback.',
+      popupOpened: 'Anmeldefenster geöffnet. Bitte erlaube dort das Feedback.',
       signInNeeded: 'Anmeldung nötig',
-      popupBlocked: 'Das Anmeldefenster wurde vom Browser blockiert. Bitte öffnen Sie es über diesen Link und erlauben Sie dort das Feedback:',
+      popupBlocked: 'Das Anmeldefenster wurde vom Browser blockiert. Bitte öffne es über diesen Link und erlaube dort das Feedback:',
       openPopup: 'Anmeldefenster öffnen',
       connectedAs: (n) => (n ? `Verbunden als ${n}.` : 'Verbunden.'),
       reloginTitle: 'Bitte erneut anmelden',
       reloginExt: 'Die Verbindung der Erweiterung ist abgelaufen. In einem neuen Tab öffnet sich die Anmeldung; danach geht es hier weiter.',
       reconnectTitle: 'Bitte erneut verbinden',
-      reconnectText: 'Die Verbindung zu BM1 Feedback ist abgelaufen. Bitte verbinden Sie sich noch einmal.',
+      reconnectText: 'Die Verbindung zu Fedbk ist abgelaufen. Bitte verbinde dich noch einmal.',
       reconnect: 'Erneut verbinden',
-      pickTitle: 'Stelle für Ihr Feedback wählen',
-      pickHelp: (k) => ['Klicken Sie auf das Element, um das es geht. Mit der Tastatur: ', k('Tab'),
+      pickTitle: 'Stelle für dein Feedback wählen',
+      pickHelp: (k) => ['Klick auf das Element, um das es geht. Mit der Tastatur: ', k('Tab'),
         ' springt zu Links und Schaltflächen, die Pfeiltasten wandern durch alle Elemente (', k('↑'), ' übergeordnet, ',
         k('↓'), ' untergeordnet, ', k('←'), ' ', k('→'), ' daneben), ', k('Eingabe'), ' wählt, ', k('Esc'), ' bricht ab.'],
       pickMarked: 'Markiertes Element wählen', choose: (d) => `Wählen: ${d}`, marked: (d) => `Markiert: ${d}`,
@@ -89,22 +89,22 @@
       prioNormal: 'Normal', prioHigh: 'Hoch', prioLow: 'Niedrig', project: 'Projekt',
       whatChange: 'Was soll geändert werden?', priority: 'Priorität', send: 'Senden', otherSpot: 'Andere Stelle wählen',
       formTitle: 'Feedback geben', spot: (d) => `Stelle: ${d}`, wholePageInfo: 'Gilt für die ganze Seite',
-      describeChange: 'Bitte beschreiben Sie kurz, was geändert werden soll.',
-      howTitle: 'Wie möchten Sie Feedback senden?',
-      howText: 'Angemeldet sehen Sie Ihre Hinweise und die Antworten darauf. Ohne Anmeldung geben Sie nur Ihren Namen und Ihre E-Mail-Adresse an.',
-      signIn: 'Anmelden', withoutSignIn: 'Ohne Anmeldung senden', yourName: 'Ihr Name', yourEmail: 'Ihre E-Mail-Adresse',
-      emailNeeded: 'Bitte geben Sie eine gültige E-Mail-Adresse an.',
+      describeChange: 'Bitte beschreib kurz, was geändert werden soll.',
+      howTitle: 'Wie möchtest du Feedback senden?',
+      howText: 'Angemeldet siehst du deine Hinweise und die Antworten darauf. Ohne Anmeldung gibst du nur deinen Namen und deine E-Mail-Adresse an.',
+      signIn: 'Anmelden', withoutSignIn: 'Ohne Anmeldung senden', yourName: 'Dein Name', yourEmail: 'Deine E-Mail-Adresse',
+      emailNeeded: 'Bitte gib eine gültige E-Mail-Adresse an.',
       shooting: 'Screenshot wird erstellt …', sending: 'Wird gesendet …',
-      sendFailed: 'Das Senden hat nicht geklappt. Bitte versuchen Sie es noch einmal.',
-      thanks: 'Danke, Ihr Feedback ist angekommen',
+      sendFailed: 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal.',
+      thanks: 'Danke, dein Feedback ist angekommen',
       saved: (ref, shot) => `Gespeichert als Aufgabe ${ref}${shot ? '' : ' (ohne Screenshot)'}.`,
       openTaskBoard: (ref) => `Aufgabe ${ref} im Board öffnen`, more: 'Weiteres Feedback geben',
       pinLabel: (ref, title, done) => `Aufgabe ${ref}: ${title}${done ? ' (erledigt)' : ''}`,
       loading: 'Wird geladen …', loadFailed: 'Die Aufgabe konnte nicht geladen werden.',
-      sendComment: 'Kommentar senden', yourComment: 'Ihr Kommentar', column: 'Spalte', doneSuffix: ' (erledigt)',
+      sendComment: 'Kommentar senden', yourComment: 'Dein Kommentar', column: 'Spalte', doneSuffix: ' (erledigt)',
       reportedBy: 'Gemeldet von', reportedOn: 'Gemeldet am', comments: (n) => `Kommentare (${n})`, unknown: 'Unbekannt',
       internal: 'intern', noComments: 'Noch keine Kommentare.', openBoard: 'Im Board öffnen',
-      enterComment: 'Bitte geben Sie einen Kommentar ein.', commentFailed: 'Der Kommentar konnte nicht gesendet werden.',
+      enterComment: 'Bitte gib einen Kommentar ein.', commentFailed: 'Der Kommentar konnte nicht gesendet werden.',
       commentSent: 'Kommentar gesendet.',
       listTitle: 'Hinweise auf dieser Seite', showPins: 'Markierungen anzeigen', showDone: 'Erledigte anzeigen',
       doneInList: ', erledigt', noMarker: ', ohne Markierung',
@@ -115,7 +115,7 @@
       locale: 'en-GB', tags: TAGS_EN, element: 'Element', quote: (s) => `“${s}”`,
       extNoAnswer: 'The extension is not responding. Please reload the page.',
       unreachable: 'The feedback server cannot be reached.',
-      feedback: 'Feedback', list: (n) => `Notes (${n})`, closeOnPage: 'Close BM1 Feedback on this page', close: 'Close',
+      feedback: 'Feedback', list: (n) => `Notes (${n})`, closeOnPage: 'Close Fedbk on this page', close: 'Close',
       newWindow: ' (new window)', cancelled: 'Selection cancelled.',
       popupOpened: 'Sign-in window opened. Please allow feedback there.',
       signInNeeded: 'Sign-in required',
@@ -125,7 +125,7 @@
       reloginTitle: 'Please sign in again',
       reloginExt: 'The extension’s connection has expired. Sign-in opens in a new tab; afterwards you can continue here.',
       reconnectTitle: 'Please reconnect',
-      reconnectText: 'Your connection to BM1 Feedback has expired. Please connect again.',
+      reconnectText: 'Your connection to Fedbk has expired. Please connect again.',
       reconnect: 'Connect again',
       pickTitle: 'Choose the spot for your feedback',
       pickHelp: (k) => ['Click the element you mean. With the keyboard: ', k('Tab'),
@@ -162,8 +162,8 @@
     fr: {
       locale: 'fr-FR', tags: TAGS_FR, element: 'Élément', quote: (s) => `«${NN}${s}${NN}»`,
       extNoAnswer: 'L’extension ne répond pas. Veuillez recharger la page.',
-      unreachable: 'Le serveur de BM1 Feedback est injoignable.',
-      feedback: 'Feedback', list: (n) => `Remarques (${n})`, closeOnPage: 'Fermer BM1 Feedback sur cette page', close: 'Fermer',
+      unreachable: 'Le serveur de Fedbk est injoignable.',
+      feedback: 'Feedback', list: (n) => `Remarques (${n})`, closeOnPage: 'Fermer Fedbk sur cette page', close: 'Fermer',
       newWindow: ' (nouvelle fenêtre)', cancelled: 'Sélection annulée.',
       popupOpened: 'Fenêtre de connexion ouverte. Veuillez y autoriser les retours.',
       signInNeeded: 'Connexion requise',
@@ -173,7 +173,7 @@
       reloginTitle: 'Veuillez vous reconnecter',
       reloginExt: `La connexion de l’extension a expiré. La page de connexion s’ouvre dans un nouvel onglet${NN}; vous pourrez ensuite continuer ici.`,
       reconnectTitle: 'Veuillez vous reconnecter',
-      reconnectText: 'Votre connexion à BM1 Feedback a expiré. Veuillez vous reconnecter.',
+      reconnectText: 'Votre connexion à Fedbk a expiré. Veuillez vous reconnecter.',
       reconnect: 'Se reconnecter',
       pickTitle: 'Choisissez l’endroit concerné',
       pickHelp: (k) => [`Cliquez sur l’élément concerné. Au clavier${NB}: `, k('Tab'),
@@ -238,7 +238,7 @@
   });
   const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
 
-  /** modern-screenshot, loaded once on demand from the BM1 Feedback server. */
+  /** modern-screenshot, loaded once on demand from the Fedbk server. */
   let libPromise = null;
   function screenshotLib() {
     if (window.modernScreenshot) return Promise.resolve(window.modernScreenshot);
@@ -546,7 +546,7 @@
     // Extension on a page that belongs to several projects: the current one, switchable right in the bar.
     projectBar = MODE === 'extension' ? h('select', { id: 'bm1-bar-project', onchange: () => switchProject(projectBar.value) }) : null;
     projectBox = projectBar ? h('label', { className: 'proj', hidden: true }, h('span', { className: 'vh' }, tr('project')), projectBar) : null;
-    bar = h('div', { className: 'bar', role: 'region', 'aria-label': 'BM1 Feedback' }, projectBox, listBtn, feedbackBtn, closeBtn);
+    bar = h('div', { className: 'bar', role: 'region', 'aria-label': 'Fedbk' }, projectBox, listBtn, feedbackBtn, closeBtn);
     ui.append(box, dot, pinsLayer, bar, live);
     root.append(h('style', { textContent: CSS_TEXT }), ui);
     document.documentElement.append(host);
@@ -646,7 +646,7 @@
 
   function messageDialog(title, text, actions = []) {
     const id = 'bm1-msg-t';
-    const node = panel('message', id, header('BM1 Feedback'), h('h2', { id, tabIndex: -1 }, title), h('p', {}, text),
+    const node = panel('message', id, header('Fedbk'), h('h2', { id, tabIndex: -1 }, title), h('p', {}, text),
       actions.length ? h('div', { className: 'actions' }, actions) : null);
     openDialog(node, { opener: feedbackBtn });
     return node;
@@ -1217,7 +1217,7 @@
       ? h('p', { className: 'meta' }, `${tr('connectedAs', state.name)} `,
         h('button', { type: 'button', className: 'ghost', onclick: logout }, tr('signOut')))
       : null;
-    const node = panel('list', id, header(projectSel ? 'BM1 Feedback' : state.project.name),
+    const node = panel('list', id, header(projectSel ? 'Fedbk' : state.project.name),
       h('h2', { id, tabIndex: -1 }, tr('listTitle')),
       projectSel ? [h('label', { htmlFor: 'bm1-list-project' }, tr('project')), projectSel] : null,
       h('label', { className: 'check' }, pinsBox, tr('showPins')),

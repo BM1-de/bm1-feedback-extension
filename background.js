@@ -1,4 +1,4 @@
-// BM1 Feedback extension (formerly BM1 Issue; message types and storage keys keep the old names): toolbar
+// Fedbk extension (formerly BM1 Issue; message types and storage keys keep the old names): toolbar
 // button / Alt+Shift+F starts the feedback mode (collector.js) on the current tab. Holds the token, makes all
 // API calls (Bearer) and the screenshots (captureVisibleTab) for the collector.
 const api = globalThis.browser ?? globalThis.chrome;
@@ -49,23 +49,23 @@ const choiceKey = (origin, projects) => `${bare(origin)}|${projects.map(p => p.k
 const TEXTS = {
   de: {
     close: 'Schließen',
-    unreachable: 'BM1 Feedback ist nicht erreichbar.',
-    unreachableLater: 'BM1 Feedback ist gerade nicht erreichbar. Bitte versuchen Sie es später noch einmal.',
-    noProject: (host) => `Diese Website gehört zu keinem Projekt in BM1 Feedback, auf das Sie Zugriff haben (${host}).`,
+    unreachable: 'Fedbk ist nicht erreichbar.',
+    unreachableLater: 'Fedbk ist gerade nicht erreichbar. Bitte versuch es später noch einmal.',
+    noProject: (host) => `Diese Website gehört zu keinem Projekt in Fedbk, auf das du Zugriff hast (${host}).`,
     badRequest: 'Ungültige Anfrage.',
   },
   en: {
     close: 'Close',
-    unreachable: 'BM1 Feedback cannot be reached.',
-    unreachableLater: 'BM1 Feedback cannot be reached right now. Please try again later.',
-    noProject: (host) => `This website does not belong to any BM1 Feedback project you have access to (${host}).`,
+    unreachable: 'Fedbk cannot be reached.',
+    unreachableLater: 'Fedbk cannot be reached right now. Please try again later.',
+    noProject: (host) => `This website does not belong to any Fedbk project you have access to (${host}).`,
     badRequest: 'Invalid request.',
   },
   fr: {
     close: 'Fermer',
-    unreachable: 'BM1 Feedback est injoignable.',
-    unreachableLater: 'BM1 Feedback est momentanément injoignable. Veuillez réessayer plus tard.',
-    noProject: (host) => `Ce site n’appartient à aucun projet BM1 Feedback auquel vous avez accès (${host}).`,
+    unreachable: 'Fedbk est injoignable.',
+    unreachableLater: 'Fedbk est momentanément injoignable. Veuillez réessayer plus tard.',
+    noProject: (host) => `Ce site n’appartient à aucun projet Fedbk auquel vous avez accès (${host}).`,
     badRequest: 'Requête invalide.',
   },
 };
@@ -131,7 +131,7 @@ function showNotice(text, closeLabel, lang) {
   const mark = document.createElement('i');
   mark.setAttribute('aria-hidden', 'true');
   mark.textContent = '✓';
-  title.append(mark, 'BM1 Feedback');
+  title.append(mark, 'Fedbk');
   const p = document.createElement('p');
   p.textContent = text;
   const btn = document.createElement('button');
