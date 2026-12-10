@@ -199,6 +199,18 @@ api.tabs.onUpdated.addListener((tabId, info, tab) => {
   start(tab, true);
 });
 
+/** Firefox asks at installation whether technical data (browser, system, window size) may be sent; other browsers
+ *  have no such choice. Without it the collector's browser details are left out of new feedback. */
+const TECH_FIELDS = ['browser', 'os', 'userAgent', 'viewport', 'screen', 'devicePixelRatio'];
+async function withoutTechData(body) {
+  if (!body || typeof body.meta !== 'object' || !body.meta) return body;
+  const granted = await api.permissions?.getAll?.().catch(() => null);
+  if (!granted || !Array.isArray(granted.data_collection) || granted.data_collection.includes('technicalAndInteraction')) return body;
+  const meta = { ...body.meta };
+  for (const k of TECH_FIELDS) delete meta[k];
+  return { ...body, meta };
+}
+
 // ---- Messages from bridge.js and collector.js ----
 
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -228,7 +240,8 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const method = msg.method === 'POST' ? 'POST' : 'GET';
       if (typeof msg.path !== 'string' || !/^\/api\/v1\/[\w\-./?=&%~!*'()]*$/.test(msg.path)) { tr('badRequest').then(error => sendResponse({ ok: false, status: 400, data: { error } })); return true; }
       (async () => {
-        const r = await request(method, msg.path, method === 'POST' ? (msg.body ?? {}) : undefined);
+        const body = method === 'POST' ? await withoutTechData(msg.body ?? {}) : undefined;
+        const r = await request(method, msg.path, body);
         if (r.status === 401) await openConnect(sender.tab?.id);
         sendResponse(r);
       })();
